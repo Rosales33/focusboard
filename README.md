@@ -139,6 +139,34 @@ cd ../frontend
 uv sync --dev
 ```
 
+## Quick start para un companero
+
+Si alguien clona el repo desde cero, estos son los pasos minimos:
+
+```bash
+git clone https://github.com/Rosales33/focusboard.git
+cd focusboard
+cp .env.example backend/.env
+
+cd backend
+uv sync --dev
+uv run alembic upgrade head
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+En otra terminal:
+
+```bash
+cd focusboard/frontend
+uv sync --dev
+uv run python main.py
+```
+
+Requisitos locales:
+
+- Python 3.12+
+- `uv` instalado
+
 ## Run backend
 
 From the `backend/` directory:
